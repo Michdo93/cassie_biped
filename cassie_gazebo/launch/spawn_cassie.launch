@@ -6,7 +6,7 @@
   <arg name="y" default="0.0" />
   <arg name="z" default="1.0" />
   <arg name="roll" default="0"/>
-  <arg name="pitch" default="0"/>
+  <arg name="pitch" default="-0.7"/>
   <arg name="yaw" default="0.0" />
   <arg name="xacro_robot_file" default="$(find cassie_gazebo)/urdf/cassie_gazebo.xacro" />    
   <arg name="robot_name" default="cassie" />

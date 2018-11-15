@@ -10,7 +10,7 @@ project(cassie_gazebo)
 find_package(catkin REQUIRED COMPONENTS
   cassie_description
   rospy
-  spawn_robot_tools
+  spawn_robot_tools_pkg
 )
 
 ## System dependencies are found with CMake's conventions
@@ -105,7 +105,7 @@ find_package(catkin REQUIRED COMPONENTS
 catkin_package(
 #  INCLUDE_DIRS include
 #  LIBRARIES cassie_gazebo
-#  CATKIN_DEPENDS cassie_description rospy spawn_robot_tools
+#  CATKIN_DEPENDS cassie_description rospy spawn_robot_tools_pkg
 #  DEPENDS system_lib
 )
 

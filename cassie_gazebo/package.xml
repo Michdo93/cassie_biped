@@ -51,13 +51,13 @@
   <buildtool_depend>catkin</buildtool_depend>
   <build_depend>cassie_description</build_depend>
   <build_depend>rospy</build_depend>
-  <build_depend>spawn_robot_tools</build_depend>
+  <build_depend>spawn_robot_tools_pkg</build_depend>
   <build_export_depend>cassie_description</build_export_depend>
   <build_export_depend>rospy</build_export_depend>
-  <build_export_depend>spawn_robot_tools</build_export_depend>
+  <build_export_depend>spawn_robot_tools_pkg</build_export_depend>
   <exec_depend>cassie_description</exec_depend>
   <exec_depend>rospy</exec_depend>
-  <exec_depend>spawn_robot_tools</exec_depend>
+  <exec_depend>spawn_robot_tools_pkg</exec_depend>
 
 
   <!-- The export tag contains other, unspecified, tags -->
