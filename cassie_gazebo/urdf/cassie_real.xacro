@@ -520,45 +520,83 @@
   
   <!-- Transmission Definitions -->
   <xacro:macro name="hip_abduction_trans" params="side">
-    <transmission name="hip_abduction_trans_${side}" type="transmission_interface/SimpleTransmission">
-	  <joint name="hip_abduction_${side}"/>
-	  <actuator name="hip_abduction_motor_${side}"/>
-	  <motorInertia>0.000061</motorInertia>
-	  <mechanicalReduction>25</mechanicalReduction>
+        <transmission name="hip_abduction_trans_${side}">
+        <type>transmission_interface/SimpleTransmission</type>
+        <joint name="hip_abduction_${side}">
+            <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+        </joint>
+        <actuator name="hip_abduction_motor_${side}">
+            <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+            <mechanicalReduction>25</mechanicalReduction>
+        </actuator>
     </transmission>
   </xacro:macro>
+  
   <xacro:macro name="hip_rotation_trans" params="side">
-    <transmission name="hip_rotation_trans_${side}" type="transmission_interface/SimpleTransmission">
-	  <joint name="hip_rotation_${side}"/>
-	  <actuator name="hip_rotation_motor_${side}"/>
-	  <motorInertia>0.000061</motorInertia>
-	  <mechanicalReduction>25</mechanicalReduction>
+    <transmission name="hip_rotation_trans_${side}">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="hip_rotation_${side}">
+          <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="hip_rotation_motor_${side}">
+          <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+          <mechanicalReduction>25</mechanicalReduction>
+      </actuator>
     </transmission>
   </xacro:macro>
+  
+  
   <xacro:macro name="hip_flexion_trans" params="side">
-    <transmission name="hip_flexion_trans_${side}" type="transmission_interface/SimpleTransmission">
-	  <joint name="hip_flexion_${side}"/>
-	  <actuator name="hip_flexion_motor_${side}"/>
-	  <motorInertia>0.000365</motorInertia>
-	  <mechanicalReduction>16</mechanicalReduction>
+    <transmission name="hip_flexion_trans_${side}">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="hip_flexion_${side}">
+          <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="hip_flexion_motor_${side}">
+          <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+          <mechanicalReduction>16</mechanicalReduction>
+      </actuator>
     </transmission>
   </xacro:macro>
+  
+  
   <xacro:macro name="knee_joint_trans" params="side">
-    <transmission name="knee_joint_trans_${side}" type="transmission_interface/SimpleTransmission">
-	  <joint name="knee_joint_${side}"/>
-	  <actuator name="knee_joint_motor_${side}"/>
-	  <motorInertia>0.000365</motorInertia>
-	  <mechanicalReduction>16</mechanicalReduction>
+    <transmission name="knee_joint_trans_${side}">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="knee_joint_${side}">
+          <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="knee_joint_motor_${side}">
+          <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+          <mechanicalReduction>16</mechanicalReduction>
+      </actuator>
     </transmission>
   </xacro:macro>
+  
+  
   <xacro:macro name="toe_joint_trans" params="side">
-    <transmission name="toe_joint_trans_${side}" type="transmission_interface/SimpleTransmission">
-  	  <joint name="toe_joint_${side}"/>
-  	  <actuator name="toe_joint_motor_${side}"/>
-  	  <motorInertia>0.0000049</motorInertia>
-  	  <mechanicalReduction>50</mechanicalReduction>
+    <transmission name="toe_joint_trans_${side}">
+      <type>transmission_interface/SimpleTransmission</type>
+      <joint name="toe_joint_${side}">
+          <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+      </joint>
+      <actuator name="toe_joint_motor_${side}">
+          <hardwareInterface>hardware_interface/EffortJointInterface</hardwareInterface>
+          <mechanicalReduction>50</mechanicalReduction>
+      </actuator>
     </transmission>
+    
   </xacro:macro> 
+  
+  
+  <gazebo>
+        <plugin name="gazebo_ros_control" 
+                filename="libgazebo_ros_control.so">
+          <robotNamespace>/cassie</robotNamespace>
+          <robotParam>/cassie_robot_description</robotParam>
+          <robotSimType>gazebo_ros_control/DefaultRobotHWSim</robotSimType>
+        </plugin>
+  </gazebo>
   
   
 </robot>

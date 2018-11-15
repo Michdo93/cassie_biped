@@ -19,18 +19,20 @@
     <arg name="headless" value="$(arg headless)"/>
   </include>
 
-  <!--
-  <include file="$(find spawn_robot_tools_pkg)/launch/spawn_robot_xacro_generic.launch">
-    <arg name="x" default="0.0" />
-    <arg name="y" default="0.0" />
-    <arg name="z" default="1.0" />
-    <arg name="roll" default="0"/>
-    <arg name="pitch" default="0"/>
-    <arg name="yaw" default="0.0" />
-    <arg name="xacro_robot_file" default="$(find cassie_description)/urdf/cassie.xacro" />    
-    <arg name="robot_name" default="cassie" />
+  
+  <include file="$(find cassie_gazebo)/launch/spawn_cassie.launch">
+    <arg name="x" value="0.0" />
+    <arg name="y" value="0.0" />
+    <arg name="z" value="1.0" />
+    <arg name="roll" value="0"/>
+    <arg name="pitch" value="0"/>
+    <arg name="yaw" value="0.0" />
+    <arg name="xacro_robot_file" value="$(find cassie_gazebo)/urdf/cassie_gazebo.xacro" />    
+    <arg name="robot_name" value="cassie" />
   </include>
-  -->
-
+  
+  <include file="$(find cassie_gazebo)/launch/cassie_control.launch">
+    <arg name="robot_name" value="cassie" />
+  </include>
 
 </launch>
