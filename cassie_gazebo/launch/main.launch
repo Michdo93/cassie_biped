@@ -2,7 +2,7 @@
 <launch>
 
   <!-- these are the arguments you can pass this launch file, for example paused:=true -->
-  <arg name="paused" default="true"/>
+  <arg name="paused" default="false"/>
   <arg name="use_sim_time" default="true"/>
   <arg name="gui" default="true"/>
   <arg name="headless" default="false"/>
@@ -20,13 +20,13 @@
     <arg name="headless" value="$(arg headless)"/>
   </include>
 
-  <!--
+
   <include file="$(find cassie_gazebo)/launch/spawn_cassie.launch">
     <arg name="x" value="0.0" />
     <arg name="y" value="0.0" />
     <arg name="z" value="1.0" />
     <arg name="roll" value="0"/>
-    <arg name="pitch" value="0"/>
+    <arg name="pitch" value="-0.7"/>
     <arg name="yaw" value="0.0" />
     <arg name="xacro_robot_file" value="$(find cassie_gazebo)/urdf/cassie_gazebo.xacro" />    
     <arg name="robot_name" value="cassie" />
@@ -35,5 +35,5 @@
   <include file="$(find cassie_gazebo)/launch/cassie_control.launch">
     <arg name="robot_name" value="cassie" />
   </include>
-  -->
+
 </launch>
