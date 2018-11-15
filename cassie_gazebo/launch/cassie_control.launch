@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<launch>
+
+  <arg name="robot_name" default="" />
+
+  <rosparam file="$(find cassie_gazebo)/config/$(arg robot_name).yaml"
+            command="load"/>
+
+  <node name="robot_state_publisher_$(arg robot_name)" pkg="robot_state_publisher" type="robot_state_publisher"
+        respawn="false" output="screen">
+            <param name="publish_frequency" type="double" value="5.0" />
+            <remap from="robot_description" to="$(arg robot_name)_robot_description" />
+            <remap from="/joint_states" to="/$(arg robot_name)/joint_states" />
+        </node>
+
+  <!-- This is needed because controller manager needs the robot description parameter -->
+  <param name="robot_description" command="$(find xacro)/xacro '$(find cassie_gazebo)/urdf/cassie_gazebo.xacro'" />
+
+  <node name="controller_spawner" pkg="controller_manager" type="spawner" respawn="false"
+        output="screen" args="--namespace=/$(arg robot_name)
+                              joint_state_controller 
+                              roll_joint_position_controller
+                              pitch_joint_position_controller
+                              yaw_joint_position_controller
+                              --shutdown-timeout 3">
+      <remap from="robot_description" to="cassie_robot_description" />
+  </node>
+
+</launch>
